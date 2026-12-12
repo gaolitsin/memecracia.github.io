@@ -127,7 +127,7 @@
       .select("id,title,status,meme_a_id,meme_b_id,created_at,ends_at")
       .eq("status","open").order("created_at",{ascending:false});
     if (error) {
-      $("battleList").innerHTML=`<div class="empty">Não foi possível carregar as batalhas. Confira as políticas RLS e a configuração do Supabase.</div>`;
+      $("battleList").innerHTML=`<div class="empty">Nenhuma batalha por enquanto! Ainda não temos disputas disponíveis. Mas fica de olho: novas batalhas podem aparecer a qualquer momento! 👀</div>`;
       return;
     }
     $("battleCount").textContent=battles.length;
