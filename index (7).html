@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="MEMECRACIA — a comunidade indica, você decide, o Brasil vota.">
+  <meta property="og:title" content="MEMECRACIA — O poder é do meme">
+  <meta property="og:description" content="A comunidade indica. A curadoria seleciona. E todo mundo vota.">
+  <title>MEMECRACIA — O poder é do meme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#09090d;--panel:#111118;--panel2:#171720;--line:#292936;--text:#f4f3f8;--muted:#9a98a8;--purple:#9b7cff;--pink:#ff6eb4;--green:#72e0b0;--yellow:#ffd36e;--danger:#ff7e86;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#30214f 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#27152f 0,transparent 30%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}body{-webkit-user-select:none;user-select:none}input,textarea{user-select:text;-webkit-user-select:text}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.8px}.brand-mark{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:#100d19;font-weight:900;font-size:20px;box-shadow:0 8px 30px #9b7cff40;overflow:hidden}.brand-logo{padding:3px;border:1px solid #d6c5ff99;background:linear-gradient(135deg,#b49cff,#ff8bc1)}.brand-logo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:11px}.brand-wordmark{display:block;width:178px;max-height:46px;object-fit:contain;object-position:left center}.brand span:last-child{color:#b7a4ff}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px;font-weight:700}.navlinks a:hover{color:white}.nav-cta,.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;color:#100d19;background:linear-gradient(135deg,#b29aff,#ff8dc6);box-shadow:0 8px 26px #9b7cff25}.nav-cta{font-size:12px}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#c6b8ff;background:#a78bfa18;border:1px solid #a78bfa35;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,6vw,76px)/.98 "Space Grotesk",sans-serif;letter-spacing:-4px;margin:22px 0}.gradient{background:linear-gradient(100deg,#c2adff 10%,#ff8fc5 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#aaa7b8;line-height:1.75;font-size:16px;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn.secondary{background:#ffffff0b;color:#e9e5f5;border:1px solid var(--line);box-shadow:none}.hero-art{min-height:300px;position:relative;display:grid;place-items:center}.orbit{width:270px;height:270px;border-radius:50%;border:1px solid #b79cff35;display:grid;place-items:center;box-shadow:0 0 90px #8b5cf625,inset 0 0 60px #8b5cf615;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ff8fc52b;border-radius:50%;inset:25px}.orbit:after{inset:52px;border-color:#b79cff30}.meme-symbol{width:146px;height:146px;border-radius:38px;transform:rotate(-9deg);padding:7px;background:linear-gradient(145deg,#c7b4ff,#ff8bc1);border:1px solid #ffffffa8;display:grid;place-items:center;box-shadow:0 25px 70px #a17cff66,0 0 0 7px #ffffff0b;z-index:1;overflow:hidden}.meme-symbol img{width:100%;height:100%;display:block;object-fit:cover;border-radius:29px}.float-tag{position:absolute;background:#171720;border:1px solid #ffffff20;padding:11px 14px;border-radius:13px;font-size:12px;font-weight:800;box-shadow:0 12px 35px #0008}.tag-a{top:20px;right:0;transform:rotate(5deg)}.tag-b{bottom:28px;left:0;transform:rotate(-5deg);color:var(--green)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 55px}.stat{background:#ffffff08;border:1px solid #ffffff12;padding:18px;border-radius:16px}.stat strong{display:block;font:700 25px "Space Grotesk"}.stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+    .section{padding:25px 0 62px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.kicker{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.section h2{font:700 clamp(27px,4vw,38px) "Space Grotesk";letter-spacing:-1.5px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.form-card{max-width:760px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:12px;color:#c7c3d2;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #343342;background:#0c0c12;color:var(--text);border-radius:12px;padding:13px 14px;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b7cff18}.hint{font-size:11px;color:var(--muted);line-height:1.5}.btn:disabled{opacity:.45;cursor:not-allowed}.message{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5}.message.show{display:block}.message.ok{background:#72e0b018;color:var(--green);border:1px solid #72e0b033}.message.err{background:#ff7e8618;color:#ff9da3;border:1px solid #ff7e8633}.battle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.battle{background:linear-gradient(145deg,#191923,#101016);border:1px solid var(--line);border-radius:20px;padding:18px}.battle-title{font:700 17px "Space Grotesk";margin-bottom:14px}.versus{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center}.meme-option{min-width:0}.meme-option img{width:100%;height:145px;object-fit:cover;border-radius:13px;background:#252431}.meme-option strong{display:block;font-size:13px;margin:9px 0;overflow-wrap:anywhere}.versus-mark{font:700 12px "Space Grotesk";color:var(--pink);text-align:center}.vote-btn{width:100%;padding:10px;border:1px solid #a78bfa55;border-radius:10px;background:#a78bfa18;color:#d9cdff;font-size:12px;font-weight:800}.vote-btn:hover{background:#a78bfa2b}.battle-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:14px}.empty{border:1px dashed #393747;border-radius:18px;padding:32px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+    .footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#242231;border:1px solid #ffffff22;color:white;padding:13px 18px;border-radius:12px;font-size:13px;z-index:20;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:780px){.brand-wordmark{width:145px;max-height:40px}.brand-mark{width:42px;height:42px;flex-basis:42px}.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:260px;grid-row:1}.orbit{width:220px;height:220px}.meme-symbol{width:120px;height:120px}.navlinks{display:none}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.grid,.battle-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.footer{flex-direction:column}h1{letter-spacing:-2.5px}.versus{grid-template-columns:1fr 24px 1fr}.meme-option img{height:120px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="MEMECRACIA — início">
+      <span class="brand-mark brand-logo"><img draggable="false" src="https://i.postimg.cc/bNh0mhpY/Picsart-26-12-12-19-27-23-644.jpg" alt="Logo MEMECRACIA"></span>
+      <img draggable="false" class="brand-wordmark" src="https://i.postimg.cc/W1Q172cm/Picsart-26-12-12-19-33-53-326.png" alt="MEMECRACIA">
+    </a>
+    <nav class="navlinks"><a href="#batalhas">Batalhas</a><a href="#indicar">Indicar meme</a><a href="#sobre">Como funciona</a></nav>
+    <a class="nav-cta" href="#indicar">INDICAR O MEME DE 2026 ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="sobre">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> A democracia dos memes</div>
+        <h1>O poder é do<br><span class="gradient">meme.</span></h1>
+        <p>A comunidade indica. A curadoria seleciona. E todo mundo vota. Estamos reunindo os memes que marcaram 2026 — indique aquele que merece entrar para a história da internet brasileira.</p>
+        <div class="hero-actions"><a class="btn" href="#indicar">INDICAR O MEME DE 2026 ↗</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"><div class="meme-symbol"><img draggable="false" src="https://i.postimg.cc/15GBSzJj/Picsart-26-12-12-19-24-21-071.jpg" alt="Símbolo da MEMECRACIA"></div></div><div class="float-tag tag-a">⚡ MEME EM ALTA</div><div class="float-tag tag-b">● SUA VOZ CONTA</div></div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong id="battleCount">—</strong><span>Batalhas abertas</span></div>
+      <div class="stat"><strong>24/7</strong><span>Comunidade ativa</span></div>
+      <div class="stat"><strong>100%</strong><span>Voto da comunidade</span></div>
+    </div>
+
+    <section class="section" id="batalhas">
+      <div class="section-head"><div><div class="kicker">O duelo começou</div><h2>Batalhas em votação</h2><p class="sub">Escolha seu favorito. Cada sessão de visitante pode votar uma vez por batalha.</p></div><button class="btn secondary" id="refreshBattles">ATUALIZAR ↻</button></div>
+      <div class="battle-grid" id="battleList"><div class="empty">Carregando batalhas...</div></div>
+    </section>
+
+    <section class="section" id="indicar">
+      <div class="section-head"><div><div class="kicker">MEMECRACIA 2026</div><h2>Qual é o meme de 2026?</h2><p class="sub">Indique o meme que marcou 2026! Mande sua indicação para nossa curadoria. As sugestões não são publicadas automaticamente.</p></div></div>
+      <div class="card form-card">
+        <form id="suggestionForm">
+          <div class="field"><label for="suggestTitle">NOME OU TÍTULO DA SUGESTÃO</label><input id="suggestTitle" maxlength="100" minlength="3" required placeholder="Ex.: O cachorro olhando para o nada"></div>
+          <div class="field"><label for="suggestDescription">CONTE A IDEIA</label><textarea id="suggestDescription" maxlength="500" placeholder="Descreva o meme ou explique por que ele merece uma batalha..."></textarea></div>
+          <div class="field"><label for="suggestUrl">LINK DE REFERÊNCIA (OPCIONAL)</label><input id="suggestUrl" type="url" maxlength="500" placeholder="https://..."><span class="hint">Envie apenas links que você tem autorização para compartilhar. Não envie dados pessoais.</span></div>
+          <button class="btn" type="submit" id="suggestSubmit">INDICAR MEME DE 2026 ↗</button>
+          <div class="message" id="suggestMessage"></div>
+          <p class="hint" style="margin:14px 0 0">As sugestões ficam privadas e passam por curadoria antes de aparecerem nas votações.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer"><span>© <span id="year"></span> MEMECRACIA. A internet também é do povo.</span><span>Comunidade indica · Curadoria publica · Comunidade vota</span></footer>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // CONFIGURAÇÃO: use a chave PUBLICÁVEL/anon do Supabase.
+  // NUNCA coloque a service_role neste arquivo.
+  const SUPABASE_URL = "https://aigyeimxwxpstjlqysuz.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_t-HojrCiUOD5H-_TtRhOYQ_Bqh_VVva";
+  const configured = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("COLE_SUA");
+  const client = configured && window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      })
+    : null;
+
+  const $ = (id) => document.getElementById(id);
+
+  // Bloqueia arrastar/selecionar imagens com mouse e toque prolongado.
+  document.querySelectorAll("img").forEach(img => img.draggable = false);
+  document.addEventListener("dragstart", e => { if(e.target?.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("contextmenu", e => { if(e.target?.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("selectstart", e => { if(e.target?.tagName === "IMG") e.preventDefault(); });
+
+  $("year").textContent = new Date().getFullYear();
+
+  function message(id, text, type="ok") {
+    const el = $(id); el.textContent = text; el.className = `message show ${type}`;
+  }
+  function clearMessage(id) { const el=$(id); el.textContent=""; el.className="message"; }
+  function toast(text) {
+    const el=$("toast"); el.textContent=text; el.classList.add("show");
+    setTimeout(()=>el.classList.remove("show"),3000);
+  }
+  function escapeHtml(value="") {
+    return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+  function niceDate(value) {
+    return new Date(value).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
+  }
+  async function ensureAnonymous() {
+    const {data:{session}} = await client.auth.getSession();
+    if (session?.user?.is_anonymous) return session;
+    if (session && !session.user.is_anonymous) {
+      const { error: signOutError } = await client.auth.signOut();
+      if (signOutError) throw signOutError;
+    }
+    const {data,error} = await client.auth.signInAnonymously();
+    if (error) throw error;
+    return data.session;
+  }
+  async function signedImage(path) {
+    if (!path) return "";
+    const {data,error} = await client.storage.from("mc-memes").createSignedUrl(path,3600);
+    if (error) return "";
+    return data.signedUrl;
+  }
+  async function loadBattles() {
+    if (!client) {
+      $("battleList").innerHTML='<div class="empty">Estamos preparando as próximas batalhas. Volte daqui a pouquinho!</div>';
+      $("battleCount").textContent="—"; return;
+    }
+    $("battleList").innerHTML='<div class="empty">Buscando batalhas abertas...</div>';
+    const {data:battles,error} = await client.from("mc_battles")
+      .select("id,title,status,meme_a_id,meme_b_id,created_at,ends_at")
+      .eq("status","open").order("created_at",{ascending:false});
+    if (error) {
+      $("battleCount").textContent="—";
+      $("battleList").innerHTML=`<div class="empty">As batalhas não apareceram desta vez. Tente atualizar a página em instantes!</div>`;
+      return;
+    }
+    $("battleCount").textContent=battles.length;
+    if (!battles.length) {
+      $("battleList").innerHTML='<div class="empty">Nenhuma batalha por enquanto! Ainda não temos disputas disponíveis. Mas fica de olho: novas batalhas podem aparecer a qualquer momento! 👀</div>'; return;
+    }
+    const ids=[...new Set(battles.flatMap(b=>[b.meme_a_id,b.meme_b_id]))];
+    const {data:memes} = await client.from("mc_memes").select("id,title,image_path").in("id",ids).eq("status","approved");
+    const map=new Map((memes||[]).map(m=>[m.id,m]));
+    const html=[];
+    for (const b of battles) {
+      const a=map.get(b.meme_a_id), c=map.get(b.meme_b_id);
+      if (!a || !c) continue;
+      const [imgA,imgB]=await Promise.all([signedImage(a.image_path),signedImage(c.image_path)]);
+      let results={votes_a:0,votes_b:0,total_votes:0};
+      const {data:r}=await client.rpc("mc_get_battle_results",{p_battle_id:b.id});
+      if (r?.[0]) results=r[0];
+      html.push(`<article class="battle">
+        <div class="battle-title">${escapeHtml(b.title)}</div>
+        <div class="versus">
+          <div class="meme-option">${imgA?`<img draggable="false" src="${imgA}" alt="${escapeHtml(a.title)}">`:`<div class="empty">Imagem indisponível</div>`}<strong>${escapeHtml(a.title)}</strong><button class="vote-btn" data-battle="${b.id}" data-meme="${a.id}">VOTAR NESTE</button></div>
+          <div class="versus-mark">VS</div>
+          <div class="meme-option">${imgB?`<img draggable="false" src="${imgB}" alt="${escapeHtml(c.title)}">`:`<div class="empty">Imagem indisponível</div>`}<strong>${escapeHtml(c.title)}</strong><button class="vote-btn" data-battle="${b.id}" data-meme="${c.id}">VOTAR NESTE</button></div>
+        </div>
+        <div class="battle-foot"><span>${Number(results.total_votes||0).toLocaleString("pt-BR")} votos</span><span>${b.ends_at?`Encerra ${niceDate(b.ends_at)}`:"Votação aberta"}</span></div>
+      </article>`);
+    }
+    $("battleList").innerHTML=html.join("") || '<div class="empty">Não foi possível exibir os memes desta batalha. Verifique se as imagens foram aprovadas.</div>';
+    document.querySelectorAll(".vote-btn").forEach(btn=>btn.addEventListener("click",vote));
+  }
+  async function vote(event) {
+    const btn=event.currentTarget; btn.disabled=true;
+    try {
+      await ensureAnonymous();
+      const {data,error}=await client.functions.invoke("cast-vote",{body:{battle_id:btn.dataset.battle,meme_id:btn.dataset.meme}});
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      toast("Voto registrado! Obrigado por participar.");
+      await loadBattles();
+    } catch(err) { toast("Não conseguimos registrar seu voto agora. Tente novamente em instantes."); btn.disabled=false; }
+  }
+
+  $("suggestionForm").addEventListener("submit",async e=>{
+    e.preventDefault(); clearMessage("suggestMessage");
+    if (!client) return message("suggestMessage","Não conseguimos receber sua indicação agora. Tente novamente em instantes.","err");
+    const btn=$("suggestSubmit"); btn.disabled=true; btn.textContent="ENVIANDO INDICAÇÃO...";
+    try {
+      // Reutiliza uma sessão válida; cria uma sessão anônima somente quando necessário.
+      const {data:sessionData,error:sessionError}=await client.auth.getSession();
+      if(sessionError) throw sessionError;
+      let user=sessionData?.session?.user || null;
+      if(!user){
+        const {data:authData,error:authError}=await client.auth.signInAnonymously();
+        if(authError) throw authError;
+        user=authData?.user || authData?.session?.user || null;
+      }
+      if(!user?.id) throw new Error("Não foi possível iniciar uma sessão para enviar a indicação.");
+      const title=$("suggestTitle").value.trim();
+      const description=$("suggestDescription").value.trim();
+      const reference_url=$("suggestUrl").value.trim()||null;
+      if(title.length<3) throw new Error("Informe um título com pelo menos 3 caracteres.");
+      const {error:insertError}=await client.from("mc_meme_suggestions").insert({
+        user_id:user.id,
+        title,
+        description:description || null,
+        reference_url,
+        status:"pending"
+      });
+      if(insertError) throw insertError;
+      $("suggestionForm").reset();
+      message("suggestMessage","Indicação recebida! Nossa curadoria vai analisar o meme de 2026. 💜");
+    } catch(err) {
+      console.error("Falha ao enviar indicação MEMECRACIA:",err);
+      const msg=String(err?.message||"").toLowerCase();
+      if(msg.includes("anonymous") || msg.includes("disabled") || msg.includes("signup")) {
+        message("suggestMessage","Não foi possível iniciar o envio. A equipe precisa ativar o envio de indicações; tente novamente mais tarde.","err");
+      } else {
+        message("suggestMessage","Sua indicação não foi enviada desta vez. Confira os campos e tente novamente em instantes.","err");
+      }
+    } finally {
+      btn.disabled=false; btn.textContent="INDICAR MEME DE 2026 ↗";
+    }
+  });
+
+  $("refreshBattles").addEventListener("click",loadBattles);
+
+  async function init(){
+    if(!client){
+      $("battleList").innerHTML='<div class="empty">Estamos organizando tudo por aqui. Tente novamente em alguns instantes!</div>';
+      return;
+    }
+    await loadBattles();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
